@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <title> 🌟 Analytics Portal - Info BW 📊 🌟</title>
+    <link rel="shortcut icon" href="images/bw.png" type="image/x-icon" />
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5s/bootstrap.min.css">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/main2.css">
+
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+  </head>
+
+  <header>
+      <div id="myHeader"></div>
+      <script src="scripts/app.js"></script>
+      <script language=javascript type="text/javascript">
+        
+        criaHeader("VMSA");
+        //criaCookie();
+        loadCookie();
+      </script>
+  </header>
+
+  <body>  
+    <aside id="sidebar" class="sidebar-wrapper">
+      <script language=javascript type="text/javascript">    
+        buildMenu();
+      </script>
+    </aside>
+
+    
+    <section>
+      <div style="margin-left:300px;" class = "contexto">
+        <!--Data -->
+        <script src="app.js"></script>
+        <div class="txtDate">  
+          <script language=javascript type="text/javascript">
+              gera_data();
+            </script>
+        </div>  
+        <!--Links dinamicos conforme arquivo links.csv-->
+        <div>
+          <ul class='ul' id='linkRelatorios' >
+
+            <p class='txtCenter'><img src='images/bw.png' WIDTH=60 HEIGHT=60>Business Information Warehouse (W0P) — Ambiente de Produção</p>
+            <p class='txtCenter'><img src='images/power_bi.png' WIDTH=60 HEIGHT=60>Power BI - Dashboards</p>
+
+            <p class = 'email'> Contato :</p>
+            <p class = 'email'> <a href=mailto:giovanne.vieira@villaresmetals.com><i class="bi bi-envelope"></i> giovanne.vieira@villaresmetals.com </a></p>
+            <p class = 'email'> <a href=mailto:marcio.motitsuki@villaresmetals.com><i class="bi bi-envelope"></i> marcio.motitsuki@villaresmetals.com </a></p>
+            <p class = 'email' > <a href=mailto:ana.vitoria@villaresmetals.com><i class="bi bi-envelope"></i> ana.vitoria@villaresmetals.com </a></p>
+          </ul>     
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer"   id = "obs">
+    </footer>
+      
+  </body>
+</html>
+

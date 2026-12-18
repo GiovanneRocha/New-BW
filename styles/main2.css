@@ -1,0 +1,304 @@
+/* Observação: este arquivo SUPÕE que main.css já foi carregado. */
+/* Não redefina tokens aqui, apenas consuma os de :root (main.css). */
+
+/* ====== Área de conteúdo ====== */
+.contexto {
+  position: fixed;
+  padding-top: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+  min-height: 50%;
+  height: 92%;
+  min-width: 75%;
+  overflow: auto;
+}
+
+.contextoFullScreen {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: auto;
+  background: var(--color-surface);
+  border-radius: 0;
+  box-shadow: 0 4px 24px rgba(4,84,148,0.10);
+}
+
+/* ====== Header (barra superior) ====== */
+.header-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--color-surface);
+  border-bottom: 2px solid #2b0f8f;
+  font-size: 21px;
+  font-weight: bold;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+  border-radius: 0 0 15px 0px;
+  transition: background 0.3s;
+
+}
+
+.logo { margin-left: 0; text-align: left; font-size: 1.2em; letter-spacing: 1px; }
+
+
+.button,
+.logo-button {
+  background: var(--color-accent);
+  color: #fff;
+  border-radius: 12px;
+  border: none;
+  padding: 10px 22px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+
+.button:hover {
+  background: #045494;
+  box-shadow: 0 4px 16px rgba(4,84,148,0.15);
+  transform: translateY(-2px) scale(1.04);
+}
+
+
+.logo-button {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  line-height: 0;
+  transition: outline 0.2s;
+}
+.logo-button:focus-visible {
+  outline: 2px solid var(--color-primary-400);
+  outline-offset: 3px;
+}
+
+
+/* Navegação à direita do header */
+.header-section-1 { width: 30%; }
+.header-section-2 {
+  width: 45%;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.header-section-3 { display: flex; align-items: center; gap: 12px; }
+.header-section a {
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 15px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.header-section a:hover {
+  background-color: rgba(255,255,255,0.12);
+  color: #045494;
+}
+.header-section a.active {
+  background-color: #045494;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(4,84,148,0.12);
+}
+
+.header-section-3 img { height: 32px; width: 32px; border-radius: 8px; }
+
+
+/* ====== Sidebar LEGADA (compatibilidade) ====== */
+/* Preferir .sidebar-wrapper do main.css. */
+.sidenav {
+  height: 100%;
+  width: var(--sidebar-width);
+  position: fixed;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  background: linear-gradient(180deg, var(--color-surface) 80%, var(--color-primary-100) 100%);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  margin-left: 9px;
+  border-right: 1px solid var(--color-border);
+  padding: 12px 12px 12px 20px;
+  border-radius: 0 18px 18px 0;
+  box-shadow: 0 2px 12px rgba(4,84,148,0.07);
+}
+
+.sidenav_selected { color: var(--color-primary-500); font-weight: bold; }
+.sidenav a {
+  padding: 10px 14px 10px 20px;
+  text-decoration: none;
+  font-size: 1.05rem;
+  color: var(--color-text);
+  display: block;
+  border-radius: 8px;
+  transition: background-color 0.18s, color 0.18s, transform 0.12s;
+}
+.sidenav a:hover {
+  color: var(--color-primary);
+  font-weight: bold;
+  background-color: var(--color-hover);
+  transform: scale(1.03);
+}
+
+/* ====== Tipografia e alinhamentos específicos ====== */
+.email, .txtDate, .txtCenter { color: #045494; }
+
+.email { font-size: 17px; text-align: center; font-weight: 500; }
+
+.txtDate {
+  font-size: 14px;
+  position: fixed;
+  top: 60px;
+  right: 18px;
+  text-align: right;
+  background-color: rgba(255, 255, 255, 0.7);
+  z-index: 9999;
+  padding: 4px 12px;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 140, 255, 0.08);
+}
+
+.txtCenter { font-size: 28px; text-align: center; font-weight: 600; }
+
+/* ====== Listas ====== */
+/* Base da lista */
+ul {
+  font-family: Arial, sans-serif;
+  color: #066cbf;
+  font-size: 16px;
+  text-align: left;
+  margin-bottom: 0;
+  list-style: none;
+}
+
+/* Estilos compartilhados */
+.li, .liGreen {
+  text-align: left;
+  font-size: 16px;
+  float: left;
+  width: 45%;
+  list-style: circle; /* list-style-type: circle; se preferir explícito */
+  margin-right: 25px;
+  padding: 7px;
+  position: unset;
+  margin-top: 0;
+}
+
+.li { color: black; }
+.liGreen { color: green; }
+
+.li a,
+.liGreen a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Hover (igual à versão antiga: var(--blue)) */
+.li:hover,
+.li:hover a,
+.liGreen:hover,
+.liGreen:hover a {
+  font-weight: bold;
+  color: var(--blue);
+}
+
+/* Rodapé/legenda */
+.txtGreen {
+  color: green;
+  font-size: 14px;
+  padding-left: 20px;
+  text-align: center;
+  margin-top: 0;
+}
+
+
+/* ====== Rodapé ====== */
+.footer {
+  height: 110px;
+  bottom: 0;
+  left: 30px;
+  position: fixed;
+  width: 80%;
+  z-index: -1;
+  text-align: center;
+  margin-left: 15%;
+  transition: opacity 160ms ease, height 160ms ease, margin 160ms ease, padding 160ms ease;
+}
+
+[data-footer="hidden"] .footer {
+  opacity: 0;
+  height: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+.legenda { margin-left: 20px; font-size: 12px; padding: 0; }
+
+/* ====== Erros & avisos ====== */
+.error { color: #e53935; font-weight: bold; text-align: center; background: #fff3f3; border-radius: 8px; padding: 8px; }
+
+/* ====== Seção de Links e Contatos ====== */
+
+#linkRelatorios p { text-align: center; font-size: 1rem; }
+#linkRelatorios img {
+  height: 40px;
+  width: auto;
+  flex-shrink: 10;
+  vertical-align: middle;
+}
+
+/* Overrides para search: faz a barra expandir como overlay e alinha resultados à direita */
+.search-container { position: relative; }
+.search-input {
+  position: absolute !important;
+  right: 0 !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 0 !important;
+  opacity: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  font-size: 1rem !important;
+  border-radius: 80px !important;
+  background: #fff !important;
+  transition: width 0.28s ease, opacity 0.18s ease, padding 0.18s ease, transform 0.18s ease !important;
+  box-shadow: none !important;
+  z-index: 60 !important;
+}
+.search-input.active {
+  width: 350px !important;
+  opacity: 1 !important;
+  padding: 12px 18px !important;
+  border: 5px solid var(--color-primary-100) !important;
+  font-size: 1.15rem !important;
+  box-shadow: 0 2px 8px rgba(4,84,148,0.10) !important;
+  background: #fff !important;
+  transform: translateY(-50%) !important;
+  z-index: 160 !important;
+}
+.search-results {
+  position: absolute !important;
+  top: calc(100% + 8px) !important;
+  right: 0 !important;
+  left: auto !important;
+  background: #fff !important;
+  border: 2px solid var(--color-primary-100) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 4px 24px rgba(4,84,148,0.12) !important;
+  width: 360px !important;
+  max-height: 500px !important;
+  overflow-y: auto !important;
+  z-index: 150 !important;
+  font-size: 1.08rem !important;
+  padding: 8px 0 !important;
+}
